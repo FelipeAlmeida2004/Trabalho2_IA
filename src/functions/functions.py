@@ -2,8 +2,6 @@ import numpy as np
 # ====== Árvore de Decisão ======
 
 # Função de Gini
-TIPOS = ["Linfócito", "Monócito", "Eosinófilo", "Basófilo", "Neutrófilo"]
-
 def gini_function(labels):
     total = len(labels)
     
@@ -30,31 +28,44 @@ def gini_balanced_function(labels_left, labels_right):
             (len(labels_right) / total) * gini_function(labels_right))
 
 
-# Função que válida o melhor corte (baseado em um atributo)
-def best_cut(values, labels):
+# Limiares de um atributo: pontos médios onde a classe troca
+def change_points(values, labels):
     classes_for_values = {}
-    best_threshold, best_gini = None, float("inf")
 
     # Mapea o valor com a classe correspondente -> {0.5: {"A", "B"}}
     for value, label in zip(values, labels):
         classes_for_values.setdefault(value, set()).add(label)
 
     sorted_values = sorted(classes_for_values)
+    points = []
 
     # Válida os pares de classes dois a dois -> (a, b)
     for a, b in zip(sorted_values[:-1], sorted_values[1:]):
         ca, cb = classes_for_values[a], classes_for_values[b]
 
-        if len(ca) == 1 and ca == cb: # Verifica se houve a troca de classes 
+        if len(ca) == 1 and ca == cb: # Verifica se houve a troca de classes
+            continue
+        points.append((a + b) / 2)
+    return points
+
+
+# Função que válida o melhor corte (baseado em um atributo)
+# thresholds = None -> testa os pontos de troca de classe; senão, testa só os limiares dados
+def best_cut(values, labels, thresholds=None):
+    values, labels = np.asarray(values), np.asarray(labels)
+    best_threshold, best_gini = None, float("inf")
+
+    if thresholds is None:
+        thresholds = change_points(values, labels)
+
+    for threshold in thresholds:
+        go_left = values <= threshold
+
+        # Corte que deixa um lado vazio não divide nada
+        if go_left.all() or not go_left.any():
             continue
 
-        threshold = (a + b) / 2
-
-        # Gera lista de classes que possuem valores menores e maiores que o limiar
-        left = [label for value, label in zip(values, labels) if value <= threshold]
-        right = [label for value, label in zip(values, labels) if value > threshold]
-
-        gini = gini_balanced_function(left, right)
+        gini = gini_balanced_function(labels[go_left], labels[~go_left])
         if gini < best_gini:
             best_threshold, best_gini = threshold, gini
 
@@ -62,11 +73,13 @@ def best_cut(values, labels):
 
 
 # Válida a melhor divisão (baseado no melhor atributo)
-def best_divider(x, y):
+# candidates = lista de limiares por atributo (None -> pontos de troca de classe)
+def best_divider(x, y, candidates=None):
     best_attribute, best_threshold, best_gini = None, None, float("inf")
 
     for j in range(x.shape[1]):
-        threshold, gini = best_cut(x[:, j], y)
+        thresholds = None if candidates is None else candidates[j]
+        threshold, gini = best_cut(x[:, j], y, thresholds)
 
         if gini < best_gini:
             best_attribute, best_threshold, best_gini = j, threshold, gini
@@ -102,25 +115,16 @@ def precision_rule(mask, y, label):
     return coverage_rule(mask, y, label) / coverage
 
 
-# Cria uma lista de limiares candidatos
+# Cria uma lista de limiares candidatos (pontos de troca de classe de cada atributo)
 def thresholds_candidates(X, y):
-    candidates = []
+    return [change_points(X[:, j], y) for j in range(X.shape[1])]
 
-    for j in range(X.shape[1]):
-        classes_values = {}
-        for value, label in zip(X[:, j], y):
-            classes_values.setdefault(value, set()).add(label)
 
-        values = sorted(classes_values)
-        list = []
-
-        for a, b in zip(values[:-1], values[1:]):
-            ca, cb = classes_values[a], classes_values[b]
-            if len(ca) == 1 and ca == cb:
-                continue
-            list.append((a+b)/2)
-        candidates.append(list)
-    return candidates
+# Limiares candidatos por quantis: q valores por atributo, calculados só no treino.
+# Reduz de milhares para no máximo q limiares por atributo (usado nos dados reais).
+def quantile_candidates(X, q=16):
+    probs = np.linspace(0, 1, q + 2)[1:-1]          # sem o mínimo e o máximo
+    return [np.unique(np.quantile(X[:, j], probs)).tolist() for j in range(X.shape[1])]
 
 
 def neighbors(conds, candidates):

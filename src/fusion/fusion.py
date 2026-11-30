@@ -1,7 +1,7 @@
 
 import numpy as np
-from functions.functions import covers_rule, precision_rule
-from tree_decision.tree_decision import major_class
+from src.functions.functions import covers_rule, precision_rule
+from src.tree_decision.tree_decision import major_class
 from sklearn.metrics import f1_score
 
 
@@ -26,7 +26,7 @@ def separate_rules(rule_tree, rule_astar, X):
                 break
 
         if pair is None:
-            ex_astar.append(a)
+            ex_astar.append(b)
         else:
             used.add(pair)
             # Seleciona a menor codição de regras dentre as comuns
@@ -43,10 +43,13 @@ def fit_rule_confidence(rules, X_train, y_train):
     for rule in rules:
         mask = covers_rule(rule["conds"], X_train)
         conf.append(precision_rule(mask,  y_train, rule["classe"]))
+    return np.array(conf)
 
 
 
 def predict_rules(rules, conf, default_class, X):
+    if len(rules) == 0:
+        return np.full(len(X), default_class)
     fires = np.array([covers_rule(rule["conds"], X) for rule in rules])   
     preds = []
 
@@ -68,7 +71,7 @@ def predict_rules(rules, conf, default_class, X):
 
 
 def final_rules(rule_tree, rule_astar, X_train, y_train, X_val, y_val): 
-    common, ex_astar, ex_tree = same_rule(rule_tree, rule_astar, X_train)
+    common, ex_astar, ex_tree = separate_rules(rule_tree, rule_astar, X_train)
     default_class = major_class(y_train)
 
     def score(rules):
@@ -87,12 +90,64 @@ def final_rules(rule_tree, rule_astar, X_train, y_train, X_val, y_val):
         if scores[j] <= best_score:
             break
 
-        best_score = score[j]
+        best_score = scores[j]
         current.append(candidates.pop(j))
 
-        info = {
-            "comuns": len(common), "ex_tree": len(ex_tree), "ex_astar": len(ex_astar),
-            "regras_finais": len(current), "f1": round(best_score, 3)
-        }
+    info = {
+        "comuns": len(common), "ex_tree": len(ex_tree), "ex_astar": len(ex_astar),
+        "regras_finais": len(current), "f1": round(best_score, 3)
+    }
+    return current, info
 
-        return current, info
+if __name__ == "__main__":
+    from src.testes.casos_teste_nao_validos import para_X_y, caso_10_celulas, caso_repetido
+    from src.tree_decision.tree_decision import create_tree
+    from src.tree_decision.rules import extract_rules, simplify_rule
+    from src.a_star.A_star import sequencial_coverage
+
+    def generate(X, y):
+        rule_tree = [simplify_rule(r) for r in extract_rules(create_tree(X, y))]
+        rule_astar = sequencial_coverage(X, y)
+        return rule_tree, rule_astar
+
+    def show(title, rules):
+        print(f"  {title} ({len(rules)}):")
+        for r in rules:
+            print("    ", r["classe"], r["conds"], "|", r["origem"])
+
+    def errors(rules, X, y):
+        conf = fit_rule_confidence(rules, X, y)
+        pred = predict_rules(rules, conf, major_class(y), X)
+        return int((pred != y).sum())
+
+    # 1. Separação em comuns e exclusivas
+    for name, case, attributes in (("caso_10_celulas", caso_10_celulas, ["razao_nc", "lobulos"]),
+                                   ("caso_repetido", caso_repetido, ["x"])):
+        X, y = para_X_y(case, attributes)
+        common, ex_astar, ex_tree = separate_rules(*generate(X, y), X)
+        print(name)
+        show("comuns", common)
+        show("exclusivas da árvore", ex_tree)
+        show("exclusivas do A*", ex_astar)
+    # Esperado: caso_10_celulas -> 2 comuns, 1 excl. árvore, 1 excl. A*
+    #           caso_repetido   -> 3 comuns, nenhuma exclusiva
+
+    # 2. Predição (caso_10_celulas)
+    X, y = para_X_y(caso_10_celulas, ["razao_nc", "lobulos"])
+    rule_tree, rule_astar = generate(X, y)
+    common, ex_astar, ex_tree = separate_rules(rule_tree, rule_astar, X)
+    conflict = [
+        {"conds": ((1, "<=", 2),), "classe": "linfócito"},
+        {"conds": ((1, ">", 2),), "classe": "neutrófilo"},
+        {"conds": ((0, "<=", 0.49), (1, "<=", 2)), "classe": "monócito"},
+    ]
+    print("erros (esperado 3, 0, 1, 6):")
+    print("  só comuns:              ", errors(common, X, y))
+    print("  comuns + excl. árvore:  ", errors(common + ex_tree, X, y))
+    print("  conflito:               ", errors(conflict, X, y))
+    print("  sem regras:             ", errors([], X, y))
+
+    # 3. Conjunto final (aqui a validação é o próprio treino, só para testar)
+    final, info = final_rules(rule_tree, rule_astar, X, y, X, y)
+    print("final_rules:", info)
+    show("regras finais", final)

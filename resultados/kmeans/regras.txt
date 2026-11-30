@@ -1,0 +1,156 @@
+===== Árvore (40 regras) =====
+SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 <= 0.5869 E forma_razao_nc <= 1.052 E cor_nucleo_L_media <= 33.65 E cor_citoplasma_L_dp <= 7.7 E cor_citoplasma_a_media <= 27.45 ENTÃO Eosinophil   [cobre 10 no treino, origem arvore]
+SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 <= 0.5869 E forma_razao_nc <= 1.052 E cor_nucleo_L_media <= 33.65 E cor_citoplasma_L_dp <= 7.7 E cor_citoplasma_a_media > 27.45 ENTÃO Neutrophil   [cobre 44 no treino, origem arvore]
+SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 <= 0.5869 E forma_razao_nc <= 1.052 E cor_nucleo_L_media <= 33.65 E cor_citoplasma_L_dp > 7.7 E cor_nucleo_a_hist4 <= 0.003401 ENTÃO Eosinophil   [cobre 12 no treino, origem arvore]
+SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 <= 0.5869 E forma_razao_nc <= 1.052 E cor_nucleo_L_media <= 33.65 E cor_citoplasma_L_dp > 7.7 E cor_nucleo_a_hist4 > 0.003401 ENTÃO Lymphocyte   [cobre 12 no treino, origem arvore]
+SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 <= 0.5869 E forma_razao_nc <= 1.052 E cor_nucleo_L_media > 33.65 E cor_citoplasma_a_media <= 31.82 E textura_citoplasma_lbp3 <= 0.09712 ENTÃO Monocyte   [cobre 2 no treino, origem arvore]
+SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 <= 0.5869 E forma_razao_nc <= 1.052 E cor_nucleo_L_media > 33.65 E cor_citoplasma_a_media <= 31.82 E textura_citoplasma_lbp3 > 0.09712 ENTÃO Eosinophil   [cobre 138 no treino, origem arvore]
+SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 <= 0.5869 E forma_razao_nc <= 1.052 E cor_nucleo_L_media > 33.65 E cor_citoplasma_a_media > 31.82 E forma_celula_area <= 4.47e+04 ENTÃO Eosinophil   [cobre 1 no treino, origem arvore]
+SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 <= 0.5869 E forma_razao_nc <= 1.052 E cor_nucleo_L_media > 33.65 E cor_citoplasma_a_media > 31.82 E forma_celula_area > 4.47e+04 ENTÃO Neutrophil   [cobre 6 no treino, origem arvore]
+SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 <= 0.5869 E forma_razao_nc > 1.052 E textura_nucleo_lbp0 <= 0.00496 E cor_nucleo_b_dp <= 3.851 E forma_nucleo_perimetro <= 690.3 ENTÃO Lymphocyte   [cobre 5 no treino, origem arvore]
+SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 <= 0.5869 E forma_razao_nc > 1.052 E textura_nucleo_lbp0 <= 0.00496 E cor_nucleo_b_dp <= 3.851 E forma_nucleo_perimetro > 690.3 ENTÃO Monocyte   [cobre 67 no treino, origem arvore]
+SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 <= 0.5869 E forma_razao_nc > 1.052 E textura_nucleo_lbp0 <= 0.00496 E cor_nucleo_b_dp > 3.851 E cor_citoplasma_a_media <= 23.28 ENTÃO Lymphocyte   [cobre 9 no treino, origem arvore]
+SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 <= 0.5869 E forma_razao_nc > 1.052 E textura_nucleo_lbp0 <= 0.00496 E cor_nucleo_b_dp > 3.851 E cor_citoplasma_a_media > 23.28 ENTÃO Neutrophil   [cobre 27 no treino, origem arvore]
+SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 <= 0.5869 E forma_razao_nc > 1.052 E textura_nucleo_lbp0 > 0.00496 ENTÃO Basophil   [cobre 17 no treino, origem arvore]
+SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 > 0.5869 E textura_citoplasma_lbp5 <= 0.2333 E textura_nucleo_lbp7 <= 0.06524 E forma_razao_nc <= 1.382 ENTÃO Lymphocyte   [cobre 1 no treino, origem arvore]
+SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 > 0.5869 E textura_citoplasma_lbp5 <= 0.2333 E textura_nucleo_lbp7 <= 0.06524 E forma_razao_nc > 1.382 E cor_nucleo_a_dp <= 2.27 ENTÃO Monocyte   [cobre 1 no treino, origem arvore]
+SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 > 0.5869 E textura_citoplasma_lbp5 <= 0.2333 E textura_nucleo_lbp7 <= 0.06524 E forma_razao_nc > 1.382 E cor_nucleo_a_dp > 2.27 ENTÃO Neutrophil   [cobre 6 no treino, origem arvore]
+SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 > 0.5869 E textura_citoplasma_lbp5 <= 0.2333 E textura_nucleo_lbp7 > 0.06524 ENTÃO Basophil   [cobre 33 no treino, origem arvore]
+SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 > 0.5869 E textura_citoplasma_lbp5 > 0.2333 E forma_nucleo_area <= 2.881e+04 E cor_nucleo_L_media <= 33.65 E textura_citoplasma_lbp6 <= 0.05784 ENTÃO Lymphocyte   [cobre 14 no treino, origem arvore]
+SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 > 0.5869 E textura_citoplasma_lbp5 > 0.2333 E forma_nucleo_area <= 2.881e+04 E cor_nucleo_L_media <= 33.65 E textura_citoplasma_lbp6 > 0.05784 ENTÃO Neutrophil   [cobre 1366 no treino, origem arvore]
+SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 > 0.5869 E textura_citoplasma_lbp5 > 0.2333 E forma_nucleo_area <= 2.881e+04 E cor_nucleo_L_media > 33.65 E textura_citoplasma_glcm_correlacao_d3 <= 0.8714 ENTÃO Neutrophil   [cobre 49 no treino, origem arvore]
+SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 > 0.5869 E textura_citoplasma_lbp5 > 0.2333 E forma_nucleo_area <= 2.881e+04 E cor_nucleo_L_media > 33.65 E textura_citoplasma_glcm_correlacao_d3 > 0.8714 ENTÃO Neutrophil   [cobre 38 no treino, origem arvore]
+SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 > 0.5869 E textura_citoplasma_lbp5 > 0.2333 E forma_nucleo_area > 2.881e+04 E cor_nucleo_b_dp <= 5.304 E textura_citoplasma_lbp3 <= 0.1277 ENTÃO Monocyte   [cobre 26 no treino, origem arvore]
+SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 > 0.5869 E textura_citoplasma_lbp5 > 0.2333 E forma_nucleo_area > 2.881e+04 E cor_nucleo_b_dp <= 5.304 E textura_citoplasma_lbp3 > 0.1277 ENTÃO Neutrophil   [cobre 6 no treino, origem arvore]
+SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 > 0.5869 E textura_citoplasma_lbp5 > 0.2333 E forma_nucleo_area > 2.881e+04 E cor_nucleo_b_dp > 5.304 E textura_nucleo_lbp0 <= 0.001855 ENTÃO Lymphocyte   [cobre 4 no treino, origem arvore]
+SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 > 0.5869 E textura_citoplasma_lbp5 > 0.2333 E forma_nucleo_area > 2.881e+04 E cor_nucleo_b_dp > 5.304 E textura_nucleo_lbp0 > 0.001855 ENTÃO Neutrophil   [cobre 108 no treino, origem arvore]
+SE forma_nucleo_circularidade > 0.6904 E forma_nucleo_perimetro <= 690.3 E forma_nucleo_lobulos <= 1 E textura_citoplasma_lbp6 <= 0.0937 E textura_nucleo_glcm_homogeneidade_d3 <= 0.7505 ENTÃO Neutrophil   [cobre 1 no treino, origem arvore]
+SE forma_nucleo_circularidade > 0.6904 E forma_nucleo_perimetro <= 644.6 E forma_nucleo_lobulos <= 1 E textura_citoplasma_lbp6 <= 0.0937 E textura_nucleo_glcm_homogeneidade_d3 > 0.7505 ENTÃO Lymphocyte   [cobre 530 no treino, origem arvore]
+SE forma_nucleo_circularidade > 0.6904 E forma_nucleo_perimetro <= 690.3 E forma_nucleo_lobulos <= 1 E textura_citoplasma_lbp6 <= 0.0937 E textura_nucleo_glcm_homogeneidade_d3 > 0.7505 E forma_nucleo_perimetro > 644.6 ENTÃO Lymphocyte   [cobre 15 no treino, origem arvore]
+SE forma_nucleo_circularidade > 0.6904 E forma_nucleo_perimetro <= 690.3 E forma_nucleo_lobulos <= 1 E textura_citoplasma_lbp6 > 0.0937 E cor_nucleo_b_media <= -31.9 ENTÃO Lymphocyte   [cobre 3 no treino, origem arvore]
+SE forma_nucleo_circularidade > 0.6904 E forma_nucleo_perimetro <= 690.3 E forma_nucleo_lobulos <= 1 E textura_citoplasma_lbp6 > 0.0937 E cor_nucleo_b_media > -31.9 E forma_nucleo_area <= 1.767e+04 ENTÃO Neutrophil   [cobre 2 no treino, origem arvore]
+SE forma_nucleo_circularidade > 0.6904 E forma_nucleo_perimetro <= 690.3 E forma_nucleo_lobulos <= 1 E textura_citoplasma_lbp6 > 0.0937 E cor_nucleo_b_media > -31.9 E forma_nucleo_area > 1.767e+04 ENTÃO Eosinophil   [cobre 2 no treino, origem arvore]
+SE forma_nucleo_circularidade > 0.6904 E forma_nucleo_perimetro <= 690.3 E forma_nucleo_lobulos > 1 E textura_nucleo_glcm_contraste_d1 <= 0.2522 E textura_citoplasma_lbp6 <= 0.08627 E textura_nucleo_lbp2 <= 0.01074 ENTÃO Lymphocyte   [cobre 16 no treino, origem arvore]
+SE forma_nucleo_circularidade > 0.6904 E forma_nucleo_perimetro <= 690.3 E forma_nucleo_lobulos > 1 E textura_nucleo_glcm_contraste_d1 <= 0.2522 E textura_citoplasma_lbp6 <= 0.08627 E textura_nucleo_lbp2 > 0.01074 ENTÃO Neutrophil   [cobre 1 no treino, origem arvore]
+SE forma_nucleo_circularidade > 0.6904 E forma_nucleo_perimetro <= 690.3 E forma_nucleo_lobulos > 1 E textura_nucleo_glcm_contraste_d1 <= 0.2522 E textura_citoplasma_lbp6 > 0.08627 E forma_razao_nc <= 0.4784 ENTÃO Neutrophil   [cobre 1 no treino, origem arvore]
+SE forma_nucleo_circularidade > 0.6904 E forma_nucleo_perimetro <= 690.3 E forma_nucleo_lobulos > 1 E textura_nucleo_glcm_contraste_d1 <= 0.2522 E textura_citoplasma_lbp6 > 0.08627 E forma_razao_nc > 0.4784 ENTÃO Eosinophil   [cobre 4 no treino, origem arvore]
+SE forma_nucleo_circularidade > 0.6904 E forma_nucleo_perimetro <= 690.3 E forma_nucleo_lobulos > 1 E textura_nucleo_glcm_contraste_d1 > 0.2522 ENTÃO Neutrophil   [cobre 15 no treino, origem arvore]
+SE forma_nucleo_circularidade > 0.6904 E forma_nucleo_perimetro > 690.3 E cor_nucleo_a_dp <= 3.218 E cor_citoplasma_L_media <= 53.2 ENTÃO Lymphocyte   [cobre 1 no treino, origem arvore]
+SE forma_nucleo_circularidade > 0.6904 E forma_nucleo_perimetro > 690.3 E cor_nucleo_a_dp <= 3.218 E cor_citoplasma_L_media > 53.2 ENTÃO Monocyte   [cobre 20 no treino, origem arvore]
+SE forma_nucleo_circularidade > 0.6904 E forma_nucleo_perimetro > 690.3 E cor_nucleo_a_dp > 3.218 E forma_nucleo_area <= 3.716e+04 ENTÃO Lymphocyte   [cobre 2 no treino, origem arvore]
+SE forma_nucleo_circularidade > 0.6904 E forma_nucleo_perimetro > 690.3 E cor_nucleo_a_dp > 3.218 E forma_nucleo_area > 3.716e+04 ENTÃO Basophil   [cobre 3 no treino, origem arvore]
+
+===== A* (55 regras) =====
+SE cor_citoplasma_a_hist3 > 0 E textura_nucleo_lbp6 > 0.09748 ENTÃO Basophil   [cobre 23 no treino, origem astar]
+SE textura_nucleo_lbp0 > 0.00496 E cor_citoplasma_b_media <= -10.45 ENTÃO Basophil   [cobre 26 no treino, origem astar]
+SE textura_nucleo_lbp1 > 0.0207 E forma_nucleo_area > 3.716e+04 ENTÃO Basophil   [cobre 52 no treino, origem astar]
+SE cor_citoplasma_b_dp <= 4.194 E forma_nucleo_excentricidade > 0.8845 ENTÃO Eosinophil   [cobre 25 no treino, origem astar]
+SE cor_citoplasma_b_dp <= 4.194 E textura_nucleo_lbp7 > 0.06524 ENTÃO Eosinophil   [cobre 25 no treino, origem astar]
+SE cor_nucleo_a_media > 53.64 E cor_citoplasma_a_dp <= 5.266 ENTÃO Eosinophil   [cobre 45 no treino, origem astar]
+SE cor_nucleo_a_media > 52.22 E cor_citoplasma_L_media <= 52.02 ENTÃO Eosinophil   [cobre 14 no treino, origem astar]
+SE cor_nucleo_L_dp <= 4.783 E forma_nucleo_excentricidade > 0.8845 ENTÃO Eosinophil   [cobre 34 no treino, origem astar]
+SE cor_nucleo_L_dp <= 4.062 E forma_razao_nc <= 0.8703 ENTÃO Eosinophil   [cobre 30 no treino, origem astar]
+SE forma_nucleo_circularidade > 0.8472 ENTÃO Lymphocyte   [cobre 308 no treino, origem astar]
+SE forma_nucleo_circularidade > 0.8057 ENTÃO Lymphocyte   [cobre 462 no treino, origem astar]
+SE forma_citoplasma_area <= 4165 E textura_nucleo_glcm_correlacao_d3 > 0.8258 ENTÃO Lymphocyte   [cobre 132 no treino, origem astar]
+SE forma_nucleo_solidez > 0.9745 E textura_nucleo_lbp3 <= 0.1095 ENTÃO Lymphocyte   [cobre 437 no treino, origem astar]
+SE forma_celula_area <= 2.53e+04 E textura_nucleo_lbp2 <= 0.008619 ENTÃO Lymphocyte   [cobre 211 no treino, origem astar]
+SE forma_celula_area <= 2.872e+04 E textura_nucleo_lbp2 <= 0.008619 ENTÃO Lymphocyte   [cobre 306 no treino, origem astar]
+SE forma_celula_area <= 2.872e+04 E forma_nucleo_solidez > 0.9265 ENTÃO Lymphocyte   [cobre 420 no treino, origem astar]
+SE textura_citoplasma_lbp1 <= 0.01166 E textura_nucleo_lbp3 <= 0.1003 ENTÃO Lymphocyte   [cobre 210 no treino, origem astar]
+SE cor_citoplasma_L_dp > 10.91 E textura_nucleo_glcm_homogeneidade_d3 > 0.8045 ENTÃO Lymphocyte   [cobre 26 no treino, origem astar]
+SE forma_nucleo_area > 2.881e+04 E textura_citoplasma_lbp7 <= 0.007928 ENTÃO Monocyte   [cobre 10 no treino, origem astar]
+SE forma_nucleo_area > 2.881e+04 E textura_citoplasma_lbp7 <= 0.01718 ENTÃO Monocyte   [cobre 28 no treino, origem astar]
+SE forma_razao_nc > 3.021 E textura_citoplasma_glcm_homogeneidade_d3 > 0.7167 ENTÃO Monocyte   [cobre 11 no treino, origem astar]
+SE forma_razao_nc > 2.17 E textura_citoplasma_glcm_homogeneidade_d1 > 0.8557 ENTÃO Monocyte   [cobre 17 no treino, origem astar]
+SE textura_nucleo_lbp4 > 0.2599 ENTÃO Neutrophil   [cobre 154 no treino, origem astar]
+SE textura_nucleo_lbp4 > 0.2464 ENTÃO Neutrophil   [cobre 308 no treino, origem astar]
+SE textura_nucleo_lbp4 > 0.2368 ENTÃO Neutrophil   [cobre 462 no treino, origem astar]
+SE textura_nucleo_glcm_contraste_d3 > 0.9924 ENTÃO Neutrophil   [cobre 770 no treino, origem astar]
+SE textura_nucleo_lbp4 > 0.2284 ENTÃO Neutrophil   [cobre 616 no treino, origem astar]
+SE forma_nucleo_solidez <= 0.5223 E textura_nucleo_glcm_homogeneidade_d1 <= 0.8866 ENTÃO Neutrophil   [cobre 122 no treino, origem astar]
+SE textura_nucleo_glcm_homogeneidade_d3 <= 0.7801 E cor_nucleo_L_media <= 24.78 ENTÃO Neutrophil   [cobre 650 no treino, origem astar]
+SE textura_nucleo_lbp4 > 0.2212 E textura_citoplasma_lbp6 > 0.08973 ENTÃO Neutrophil   [cobre 233 no treino, origem astar]
+SE forma_nucleo_lobulos > 5 E textura_citoplasma_lbp2 > 0.01223 ENTÃO Neutrophil   [cobre 82 no treino, origem astar]
+SE textura_nucleo_glcm_homogeneidade_d3 <= 0.7877 E forma_nucleo_excentricidade > 0.8845 ENTÃO Neutrophil   [cobre 83 no treino, origem astar]
+SE textura_nucleo_lbp4 > 0.2059 E cor_citoplasma_L_media <= 50.35 ENTÃO Neutrophil   [cobre 68 no treino, origem astar]
+SE forma_nucleo_circularidade <= 0.1707 E forma_nucleo_area <= 3.716e+04 ENTÃO Neutrophil   [cobre 106 no treino, origem astar]
+SE textura_nucleo_glcm_homogeneidade_d3 <= 0.7877 E cor_citoplasma_a_media > 31.82 ENTÃO Neutrophil   [cobre 140 no treino, origem astar]
+SE textura_nucleo_lbp4 > 0.2135 E forma_celula_area > 7.224e+04 ENTÃO Neutrophil   [cobre 130 no treino, origem astar]
+SE textura_nucleo_glcm_contraste_d3 > 0.9256 E cor_nucleo_a_dp <= 3.343 ENTÃO Neutrophil   [cobre 467 no treino, origem astar]
+SE textura_nucleo_glcm_homogeneidade_d3 <= 0.7952 E cor_citoplasma_a_media > 31.82 ENTÃO Neutrophil   [cobre 159 no treino, origem astar]
+SE textura_nucleo_glcm_homogeneidade_d3 <= 0.7877 E textura_citoplasma_lbp5 > 0.318 ENTÃO Neutrophil   [cobre 165 no treino, origem astar]
+SE forma_nucleo_lobulos > 3 E forma_razao_nc <= 0.5381 ENTÃO Neutrophil   [cobre 316 no treino, origem astar]
+SE forma_nucleo_lobulos > 4 E forma_nucleo_area <= 2.476e+04 ENTÃO Neutrophil   [cobre 279 no treino, origem astar]
+SE textura_nucleo_glcm_contraste_d3 > 0.8092 E cor_nucleo_a_hist4 <= 0.0006725 ENTÃO Neutrophil   [cobre 310 no treino, origem astar]
+SE cor_nucleo_L_media <= 19.85 E forma_nucleo_circularidade <= 0.6904 ENTÃO Neutrophil   [cobre 136 no treino, origem astar]
+SE forma_nucleo_circularidade <= 0.2651 E cor_citoplasma_a_media > 31.82 ENTÃO Neutrophil   [cobre 80 no treino, origem astar]
+SE forma_nucleo_circularidade <= 0.3349 E cor_nucleo_L_media <= 24.78 ENTÃO Neutrophil   [cobre 450 no treino, origem astar]
+SE cor_nucleo_b_dp > 8.186 E textura_citoplasma_lbp5 > 0.2919 ENTÃO Neutrophil   [cobre 75 no treino, origem astar]
+SE textura_nucleo_glcm_homogeneidade_d3 <= 0.7952 E textura_nucleo_glcm_energia_d1 > 0.4102 ENTÃO Neutrophil   [cobre 113 no treino, origem astar]
+SE forma_nucleo_lobulos > 2 E forma_nucleo_perimetro <= 644.6 ENTÃO Neutrophil   [cobre 131 no treino, origem astar]
+SE forma_nucleo_circularidade <= 0.3674 E cor_citoplasma_a_media > 31.82 ENTÃO Neutrophil   [cobre 152 no treino, origem astar]
+SE textura_nucleo_glcm_contraste_d3 > 0.6912 E cor_nucleo_a_media > 52.22 ENTÃO Neutrophil   [cobre 31 no treino, origem astar]
+SE textura_nucleo_glcm_contraste_d3 > 0.745 E textura_citoplasma_lbp5 > 0.3144 ENTÃO Neutrophil   [cobre 239 no treino, origem astar]
+SE forma_razao_nc <= 1.382 E textura_citoplasma_lbp8 <= 0.05068 ENTÃO Neutrophil   [cobre 147 no treino, origem astar]
+SE forma_razao_nc <= 1.052 E textura_citoplasma_lbp8 <= 0.06978 ENTÃO Neutrophil   [cobre 339 no treino, origem astar]
+SE textura_citoplasma_lbp6 > 0.08973 E textura_nucleo_lbp7 <= 0.04863 ENTÃO Neutrophil   [cobre 130 no treino, origem astar]
+SE textura_citoplasma_glcm_homogeneidade_d1 > 0.8494 E textura_citoplasma_lbp8 <= 0.07826 ENTÃO Neutrophil   [cobre 90 no treino, origem astar]
+
+===== Fusão (27 regras) =====
+SE textura_nucleo_lbp1 > 0.0207 E forma_nucleo_area > 3.716e+04 ENTÃO Basophil   [cobre 52 no treino, origem astar]
+SE forma_nucleo_circularidade > 0.6904 E forma_nucleo_perimetro <= 644.6 E forma_nucleo_lobulos <= 1 E textura_citoplasma_lbp6 <= 0.0937 E textura_nucleo_glcm_homogeneidade_d3 > 0.7505 ENTÃO Lymphocyte   [cobre 530 no treino, origem arvore]
+SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 <= 0.5869 E forma_razao_nc <= 1.052 E cor_nucleo_L_media > 33.65 E cor_citoplasma_a_media <= 31.82 E textura_citoplasma_lbp3 > 0.09712 ENTÃO Eosinophil   [cobre 138 no treino, origem arvore]
+SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 <= 0.5869 E forma_razao_nc > 1.052 E textura_nucleo_lbp0 <= 0.00496 E cor_nucleo_b_dp <= 3.851 E forma_nucleo_perimetro > 690.3 ENTÃO Monocyte   [cobre 67 no treino, origem arvore]
+SE forma_nucleo_circularidade > 0.6904 E forma_nucleo_perimetro > 690.3 E cor_nucleo_a_dp <= 3.218 E cor_citoplasma_L_media > 53.2 ENTÃO Monocyte   [cobre 20 no treino, origem arvore]
+SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 > 0.5869 E textura_citoplasma_lbp5 > 0.2333 E forma_nucleo_area > 2.881e+04 E cor_nucleo_b_dp <= 5.304 E textura_citoplasma_lbp3 <= 0.1277 ENTÃO Monocyte   [cobre 26 no treino, origem arvore]
+SE forma_nucleo_area > 2.881e+04 E textura_citoplasma_lbp7 <= 0.01718 ENTÃO Monocyte   [cobre 28 no treino, origem astar]
+SE cor_nucleo_a_media > 52.22 E cor_citoplasma_L_media <= 52.02 ENTÃO Eosinophil   [cobre 14 no treino, origem astar]
+SE forma_nucleo_circularidade > 0.8057 ENTÃO Lymphocyte   [cobre 462 no treino, origem astar]
+SE textura_nucleo_glcm_homogeneidade_d3 <= 0.7877 E cor_citoplasma_a_media > 31.82 ENTÃO Neutrophil   [cobre 140 no treino, origem astar]
+SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 <= 0.5869 E forma_razao_nc <= 1.052 E cor_nucleo_L_media <= 33.65 E cor_citoplasma_L_dp <= 7.7 E cor_citoplasma_a_media <= 27.45 ENTÃO Eosinophil   [cobre 10 no treino, origem arvore]
+SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 <= 0.5869 E forma_razao_nc <= 1.052 E cor_nucleo_L_media <= 33.65 E cor_citoplasma_L_dp > 7.7 E cor_nucleo_a_hist4 <= 0.003401 ENTÃO Eosinophil   [cobre 12 no treino, origem arvore]
+SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 > 0.5869 E textura_citoplasma_lbp5 > 0.2333 E forma_nucleo_area > 2.881e+04 E cor_nucleo_b_dp > 5.304 E textura_nucleo_lbp0 <= 0.001855 ENTÃO Lymphocyte   [cobre 4 no treino, origem arvore]
+SE forma_nucleo_circularidade > 0.6904 E forma_nucleo_perimetro <= 690.3 E forma_nucleo_lobulos > 1 E textura_nucleo_glcm_contraste_d1 <= 0.2522 E textura_citoplasma_lbp6 <= 0.08627 E textura_nucleo_lbp2 <= 0.01074 ENTÃO Lymphocyte   [cobre 16 no treino, origem arvore]
+SE forma_nucleo_circularidade > 0.6904 E forma_nucleo_perimetro <= 690.3 E forma_nucleo_lobulos <= 1 E textura_citoplasma_lbp6 <= 0.0937 E textura_nucleo_glcm_homogeneidade_d3 > 0.7505 E forma_nucleo_perimetro > 644.6 ENTÃO Lymphocyte   [cobre 15 no treino, origem arvore]
+SE cor_citoplasma_L_dp > 10.91 E textura_nucleo_glcm_homogeneidade_d3 > 0.8045 ENTÃO Lymphocyte   [cobre 26 no treino, origem astar]
+SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 <= 0.5869 E forma_razao_nc > 1.052 E textura_nucleo_lbp0 <= 0.00496 E cor_nucleo_b_dp > 3.851 E cor_citoplasma_a_media <= 23.28 ENTÃO Lymphocyte   [cobre 9 no treino, origem arvore]
+SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 > 0.5869 E textura_citoplasma_lbp5 > 0.2333 E forma_nucleo_area <= 2.881e+04 E cor_nucleo_L_media <= 33.65 E textura_citoplasma_lbp6 <= 0.05784 ENTÃO Lymphocyte   [cobre 14 no treino, origem arvore]
+SE textura_nucleo_lbp4 > 0.2368 ENTÃO Neutrophil   [cobre 462 no treino, origem astar]
+SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 > 0.5869 E textura_citoplasma_lbp5 <= 0.2333 E textura_nucleo_lbp7 <= 0.06524 E forma_razao_nc <= 1.382 ENTÃO Lymphocyte   [cobre 1 no treino, origem arvore]
+SE forma_celula_area <= 2.872e+04 E forma_nucleo_solidez > 0.9265 ENTÃO Lymphocyte   [cobre 420 no treino, origem astar]
+SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 <= 0.5869 E forma_razao_nc <= 1.052 E cor_nucleo_L_media <= 33.65 E cor_citoplasma_L_dp > 7.7 E cor_nucleo_a_hist4 > 0.003401 ENTÃO Lymphocyte   [cobre 12 no treino, origem arvore]
+SE textura_nucleo_lbp4 > 0.2059 E cor_citoplasma_L_media <= 50.35 ENTÃO Neutrophil   [cobre 68 no treino, origem astar]
+SE forma_nucleo_solidez > 0.9745 E textura_nucleo_lbp3 <= 0.1095 ENTÃO Lymphocyte   [cobre 437 no treino, origem astar]
+SE textura_nucleo_lbp4 > 0.2212 E textura_citoplasma_lbp6 > 0.08973 ENTÃO Neutrophil   [cobre 233 no treino, origem astar]
+SE forma_nucleo_circularidade <= 0.3674 E cor_citoplasma_a_media > 31.82 ENTÃO Neutrophil   [cobre 152 no treino, origem astar]
+SE cor_nucleo_L_dp <= 4.062 E forma_razao_nc <= 0.8703 ENTÃO Eosinophil   [cobre 30 no treino, origem astar]
+
+===== Fusão: confiança (precisão no treino) de cada regra =====
+1.000  SE forma_nucleo_circularidade > 0.6904 E forma_nucleo_perimetro > 690.3 E cor_nucleo_a_dp <= 3.218 E cor_citoplasma_L_media > 53.2 ENTÃO Monocyte
+1.000  SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 > 0.5869 E textura_citoplasma_lbp5 > 0.2333 E forma_nucleo_area > 2.881e+04 E cor_nucleo_b_dp > 5.304 E textura_nucleo_lbp0 <= 0.001855 ENTÃO Lymphocyte
+1.000  SE forma_nucleo_circularidade > 0.6904 E forma_nucleo_perimetro <= 690.3 E forma_nucleo_lobulos > 1 E textura_nucleo_glcm_contraste_d1 <= 0.2522 E textura_citoplasma_lbp6 <= 0.08627 E textura_nucleo_lbp2 <= 0.01074 ENTÃO Lymphocyte
+1.000  SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 > 0.5869 E textura_citoplasma_lbp5 <= 0.2333 E textura_nucleo_lbp7 <= 0.06524 E forma_razao_nc <= 1.382 ENTÃO Lymphocyte
+1.000  SE forma_nucleo_solidez > 0.9745 E textura_nucleo_lbp3 <= 0.1095 ENTÃO Lymphocyte
+1.000  SE cor_nucleo_L_dp <= 4.062 E forma_razao_nc <= 0.8703 ENTÃO Eosinophil
+0.998  SE forma_celula_area <= 2.872e+04 E forma_nucleo_solidez > 0.9265 ENTÃO Lymphocyte
+0.996  SE forma_nucleo_circularidade > 0.6904 E forma_nucleo_perimetro <= 644.6 E forma_nucleo_lobulos <= 1 E textura_citoplasma_lbp6 <= 0.0937 E textura_nucleo_glcm_homogeneidade_d3 > 0.7505 ENTÃO Lymphocyte
+0.996  SE forma_nucleo_circularidade > 0.8057 ENTÃO Lymphocyte
+0.993  SE forma_nucleo_circularidade <= 0.3674 E cor_citoplasma_a_media > 31.82 ENTÃO Neutrophil
+0.993  SE textura_nucleo_glcm_homogeneidade_d3 <= 0.7877 E cor_citoplasma_a_media > 31.82 ENTÃO Neutrophil
+0.985  SE textura_nucleo_lbp4 > 0.2059 E cor_citoplasma_L_media <= 50.35 ENTÃO Neutrophil
+0.985  SE textura_nucleo_lbp4 > 0.2368 ENTÃO Neutrophil
+0.981  SE textura_nucleo_lbp1 > 0.0207 E forma_nucleo_area > 3.716e+04 ENTÃO Basophil
+0.974  SE textura_nucleo_lbp4 > 0.2212 E textura_citoplasma_lbp6 > 0.08973 ENTÃO Neutrophil
+0.971  SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 <= 0.5869 E forma_razao_nc <= 1.052 E cor_nucleo_L_media > 33.65 E cor_citoplasma_a_media <= 31.82 E textura_citoplasma_lbp3 > 0.09712 ENTÃO Eosinophil
+0.964  SE forma_nucleo_area > 2.881e+04 E textura_citoplasma_lbp7 <= 0.01718 ENTÃO Monocyte
+0.962  SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 > 0.5869 E textura_citoplasma_lbp5 > 0.2333 E forma_nucleo_area > 2.881e+04 E cor_nucleo_b_dp <= 5.304 E textura_citoplasma_lbp3 <= 0.1277 ENTÃO Monocyte
+0.962  SE cor_citoplasma_L_dp > 10.91 E textura_nucleo_glcm_homogeneidade_d3 > 0.8045 ENTÃO Lymphocyte
+0.929  SE cor_nucleo_a_media > 52.22 E cor_citoplasma_L_media <= 52.02 ENTÃO Eosinophil
+0.917  SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 <= 0.5869 E forma_razao_nc <= 1.052 E cor_nucleo_L_media <= 33.65 E cor_citoplasma_L_dp > 7.7 E cor_nucleo_a_hist4 <= 0.003401 ENTÃO Eosinophil
+0.910  SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 <= 0.5869 E forma_razao_nc > 1.052 E textura_nucleo_lbp0 <= 0.00496 E cor_nucleo_b_dp <= 3.851 E forma_nucleo_perimetro > 690.3 ENTÃO Monocyte
+0.900  SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 <= 0.5869 E forma_razao_nc <= 1.052 E cor_nucleo_L_media <= 33.65 E cor_citoplasma_L_dp <= 7.7 E cor_citoplasma_a_media <= 27.45 ENTÃO Eosinophil
+0.800  SE forma_nucleo_circularidade > 0.6904 E forma_nucleo_perimetro <= 690.3 E forma_nucleo_lobulos <= 1 E textura_citoplasma_lbp6 <= 0.0937 E textura_nucleo_glcm_homogeneidade_d3 > 0.7505 E forma_nucleo_perimetro > 644.6 ENTÃO Lymphocyte
+0.778  SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 <= 0.5869 E forma_razao_nc > 1.052 E textura_nucleo_lbp0 <= 0.00496 E cor_nucleo_b_dp > 3.851 E cor_citoplasma_a_media <= 23.28 ENTÃO Lymphocyte
+0.583  SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 <= 0.5869 E forma_razao_nc <= 1.052 E cor_nucleo_L_media <= 33.65 E cor_citoplasma_L_dp > 7.7 E cor_nucleo_a_hist4 > 0.003401 ENTÃO Lymphocyte
+0.500  SE forma_nucleo_circularidade <= 0.6904 E textura_nucleo_glcm_contraste_d3 > 0.5869 E textura_citoplasma_lbp5 > 0.2333 E forma_nucleo_area <= 2.881e+04 E cor_nucleo_L_media <= 33.65 E textura_citoplasma_lbp6 <= 0.05784 ENTÃO Lymphocyte

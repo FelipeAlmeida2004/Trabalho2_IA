@@ -1,7 +1,7 @@
 import numpy as np
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.datasets import load_iris
-from src.dataset.casos_teste_nao_validos import *
+from src.testes.casos_teste_nao_validos import *
 from src.tree_decision.tree_decision import create_tree, predict_tree
 
 
