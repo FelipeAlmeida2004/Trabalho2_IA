@@ -27,31 +27,31 @@
   "fusao": {
     "comuns": 0,
     "ex_tree": 40,
-    "ex_astar": 55,
+    "ex_astar": 53,
     "regras_finais": 27,
-    "f1": 0.918,
+    "f1": 0.912,
     "origem": {
-      "arvore": 14,
-      "astar": 13
+      "arvore": 13,
+      "astar": 14
     }
   },
   "f1_validacao": {
-    "Árvore": 0.8881,
-    "A*": 0.7541,
-    "Fusão": 0.918,
+    "Árvore": 0.8851,
+    "A*": 0.7435,
+    "Fusão": 0.912,
     "k-NN": 0.9251,
-    "GaussianNB": 0.8014
+    "GaussianNB": 0.8117
   },
   "teste": {
     "Árvore": {
-      "f1_macro": 0.8939,
-      "acuracia": 0.934,
+      "f1_macro": 0.8908,
+      "acuracia": 0.9363,
       "f1_por_classe": {
         "Basophil": 0.9714,
         "Eosinophil": 0.8205,
-        "Lymphocyte": 0.932,
-        "Monocyte": 0.7865,
-        "Neutrophil": 0.9588
+        "Lymphocyte": 0.9395,
+        "Monocyte": 0.7619,
+        "Neutrophil": 0.9608
       },
       "matriz_confusao": [
         [
@@ -71,23 +71,23 @@
         [
           0,
           3,
-          192,
+          194,
           1,
-          10
+          8
         ],
         [
           0,
           1,
           4,
-          35,
-          7
+          32,
+          10
         ],
         [
           0,
           3,
-          7,
-          5,
-          500
+          6,
+          3,
+          503
         ]
       ],
       "n_regras": 40,
@@ -96,22 +96,22 @@
       "frac_teste_sem_regra": 0.0
     },
     "A*": {
-      "f1_macro": 0.7793,
-      "acuracia": 0.8915,
+      "f1_macro": 0.7693,
+      "acuracia": 0.888,
       "f1_por_classe": {
-        "Basophil": 0.9714,
+        "Basophil": 0.875,
         "Eosinophil": 0.6809,
-        "Lymphocyte": 0.9215,
-        "Monocyte": 0.4,
-        "Neutrophil": 0.9227
+        "Lymphocyte": 0.9207,
+        "Monocyte": 0.4516,
+        "Neutrophil": 0.9185
       },
       "matriz_confusao": [
         [
-          17,
+          14,
           0,
           0,
           0,
-          1
+          4
         ],
         [
           0,
@@ -123,15 +123,15 @@
         [
           0,
           0,
-          182,
+          180,
           0,
-          24
+          26
         ],
         [
           0,
           0,
-          4,
-          12,
+          2,
+          14,
           31
         ],
         [
@@ -142,20 +142,20 @@
           513
         ]
       ],
-      "n_regras": 55,
-      "n_condicoes": 103,
+      "n_regras": 53,
+      "n_condicoes": 99,
       "media_condicoes": 1.87,
-      "frac_teste_sem_regra": 0.118
+      "frac_teste_sem_regra": 0.121
     },
     "Fusão": {
-      "f1_macro": 0.8937,
-      "acuracia": 0.9387,
+      "f1_macro": 0.8923,
+      "acuracia": 0.9375,
       "f1_por_classe": {
-        "Basophil": 0.973,
+        "Basophil": 1.0,
         "Eosinophil": 0.7965,
-        "Lymphocyte": 0.9466,
-        "Monocyte": 0.7907,
-        "Neutrophil": 0.9618
+        "Lymphocyte": 0.9489,
+        "Monocyte": 0.7561,
+        "Neutrophil": 0.9602
       },
       "matriz_confusao": [
         [
@@ -180,34 +180,34 @@
           8
         ],
         [
-          1,
+          0,
           1,
           5,
-          34,
-          6
+          31,
+          10
         ],
         [
           0,
           3,
-          5,
-          3,
-          504
+          4,
+          2,
+          506
         ]
       ],
       "n_regras": 27,
-      "n_condicoes": 104,
-      "media_condicoes": 3.85,
-      "frac_teste_sem_regra": 0.368
+      "n_condicoes": 100,
+      "media_condicoes": 3.7,
+      "frac_teste_sem_regra": 0.347
     },
     "k-NN": {
-      "f1_macro": 0.928,
-      "acuracia": 0.9587,
+      "f1_macro": 0.9266,
+      "acuracia": 0.9564,
       "f1_por_classe": {
         "Basophil": 1.0,
         "Eosinophil": 0.871,
-        "Lymphocyte": 0.9531,
+        "Lymphocyte": 0.9479,
         "Monocyte": 0.8352,
-        "Neutrophil": 0.9808
+        "Neutrophil": 0.9789
       },
       "matriz_confusao": [
         [
@@ -227,9 +227,9 @@
         [
           0,
           2,
-          193,
+          191,
           4,
-          7
+          9
         ],
         [
           0,
@@ -248,13 +248,13 @@
       ]
     },
     "GaussianNB": {
-      "f1_macro": 0.8108,
-      "acuracia": 0.855,
+      "f1_macro": 0.8173,
+      "acuracia": 0.8561,
       "f1_por_classe": {
-        "Basophil": 0.9474,
-        "Eosinophil": 0.6154,
-        "Lymphocyte": 0.8654,
-        "Monocyte": 0.7216,
+        "Basophil": 0.973,
+        "Eosinophil": 0.612,
+        "Lymphocyte": 0.8684,
+        "Monocyte": 0.7292,
         "Neutrophil": 0.904
       },
       "matriz_confusao": [
@@ -275,8 +275,8 @@
         [
           1,
           7,
-          164,
-          10,
+          165,
+          9,
           24
         ],
         [
@@ -287,8 +287,8 @@
           5
         ],
         [
-          1,
-          50,
+          0,
+          51,
           9,
           3,
           452
@@ -296,50 +296,50 @@
       ]
     },
     "SVM (PDI)": {
-      "f1_macro": 0.8893,
-      "acuracia": 0.9292,
+      "f1_macro": 0.9528,
+      "acuracia": 0.9752,
       "f1_por_classe": {
-        "Basophil": 0.9474,
-        "Eosinophil": 0.8219,
-        "Lymphocyte": 0.9323,
-        "Monocyte": 0.7857,
-        "Neutrophil": 0.959
+        "Basophil": 0.9714,
+        "Eosinophil": 0.9421,
+        "Lymphocyte": 0.9663,
+        "Monocyte": 0.8936,
+        "Neutrophil": 0.9903
       },
       "matriz_confusao": [
         [
-          18,
+          17,
           0,
-          0,
+          1,
           0,
           0
         ],
         [
           0,
-          60,
-          0,
-          2,
-          0
-        ],
-        [
+          57,
           1,
-          2,
-          186,
-          12,
-          5
+          1,
+          3
         ],
         [
           0,
-          1,
-          1,
-          44,
+          0,
+          201,
+          4,
           1
         ],
         [
-          1,
-          21,
-          6,
-          7,
-          480
+          0,
+          0,
+          4,
+          42,
+          1
+        ],
+        [
+          0,
+          2,
+          3,
+          0,
+          510
         ]
       ]
     }

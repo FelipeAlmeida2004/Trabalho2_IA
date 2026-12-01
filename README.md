@@ -32,7 +32,7 @@ Os dois geradores e a fusão usam os mesmos **limiares candidatos**: 16 quantis 
 ## Dados
 
 - **Dataset:** Raabin-WBC, conjunto Test-A: 4339 imagens, uma célula por imagem. Neutrophil 2660, Lymphocyte 1034, Eosinophil 322, Monocyte 234, Basophil 89.
-- **Atributos:** gerados pelo projeto de PDI ([github.com/JoaoLuisVignoli/Projeto_PDI](https://github.com/JoaoLuisVignoli/Projeto_PDI), script `gerar_descritores.py`). Há duas versões, que diferem na separação do núcleo: `descritores_kmeans.csv` (k-means em Lab dentro da célula) e `descritores_otsu.csv`. O experimento principal usa o k-means.
+- **Atributos:** gerados pelo projeto de PDI ([github.com/JoaoLuisVignoli/Projeto_PDI](https://github.com/JoaoLuisVignoli/Projeto_PDI), script `gerar_descritores.py`; versão de 30/11/2026, commit `f0b29f7`). Há duas versões, que diferem na separação do núcleo: `descritores_kmeans.csv` (k-means em Lab dentro da célula) e `descritores_otsu.csv`. O experimento principal usa o k-means.
 - **Divisão:** treino 60% / validação 20% / teste 20%, **por foto**. Algumas fotos têm várias células (arquivos `..._0.jpg`, `..._1.jpg`), e células da mesma foto nunca ficam em partes diferentes. O teste é exatamente o mesmo usado pela SVM do projeto de PDI; o restante é dividido com `StratifiedGroupKFold`.
 
 | Parte | Células | Basophil | Eosinophil | Lymphocyte | Monocyte | Neutrophil |
@@ -49,23 +49,28 @@ Teste com `descritores_kmeans.csv`. Os parâmetros de cada modelo foram escolhid
 
 | Modelo | F1 macro | Acurácia | Regras | Condições |
 | --- | --- | --- | --- | --- |
-| Árvore | 0,894 | 0,934 | 40 | 222 |
-| A\* | 0,779 | 0,891 | 55 | 103 |
-| **Fusão** | **0,894** | **0,939** | **27** | **104** |
-| k-NN | 0,928 | 0,959 | – | – |
-| GaussianNB | 0,811 | 0,855 | – | – |
-| SVM (projeto de PDI) | 0,889 | 0,929 | – | – |
+| Árvore | 0,891 | 0,936 | 40 | 222 |
+| A\* | 0,769 | 0,888 | 53 | 99 |
+| **Fusão** | **0,892** | **0,938** | **27** | **100** |
+| k-NN | 0,927 | 0,956 | – | – |
+| GaussianNB | 0,817 | 0,856 | – | – |
+| SVM (projeto de PDI) | 0,953 | 0,975 | – | – |
 
-- A fusão tem o mesmo F1 da árvore com menos da metade das condições (104 contra 222); 14 regras finais vêm da árvore e 13 do A\*.
+- A fusão tem praticamente o mesmo F1 da árvore com menos da metade das condições (100 contra 222); 13 regras finais vêm da árvore e 14 do A\*.
+- A SVM do projeto de PDI é o melhor modelo da tabela. Ela treina com treino + validação (3491 células, com validação cruzada interna para escolher C e gamma), enquanto os modelos deste trabalho treinam com 2618 células e usam a validação para escolher parâmetros. Parte da vantagem pode vir dessa diferença.
 - Não houve regras comuns entre os dois geradores. Todo o conjunto final veio da subida de encosta.
-- 36,8% das células de teste não são cobertas por nenhuma regra da fusão e recebem a classe padrão (neutrófilo). Na prática, a subida de encosta deixou os neutrófilos para o "senão".
-- Com `descritores_otsu.csv`, todos os modelos pioram um pouco (fusão 0,862, k-NN 0,900, SVM 0,876).
+- 34,7% das células de teste não são cobertas por nenhuma regra da fusão e recebem a classe padrão (neutrófilo). Na prática, a subida de encosta deixou os neutrófilos para o "senão".
+- Com `descritores_otsu.csv`, os modelos deste trabalho pioram um pouco (fusão 0,861, k-NN 0,893) e a SVM fica praticamente igual (0,951).
 
 Variantes testadas e não adotadas, porque não melhoraram na validação:
 - considerar regras "quase iguais" como comuns (Jaccard ≥ 0,5 a 0,95);
 - subida de encosta que também remove regras.
 
 Os resultados completos ficam em `resultados/<método>/`: `resultados.json` traz métricas, F1 por classe e matriz de confusão; `regras.txt` traz as regras em texto e a confiança de cada regra da fusão.
+
+### Atualização dos dados do projeto de PDI
+
+Em 30/11/2026, o projeto de PDI tirou o *undersampling* do treino da SVM (antes ela treinava com só 355 imagens) e gerou os descritores de novo. Com os dados novos, a SVM subiu de F1 macro 0,889 para 0,953, e os modelos deste trabalho mudaram no máximo 0,010. O comparativo completo está em [`resultados/comparativo_versoes_pdi.md`](resultados/comparativo_versoes_pdi.md), e os resultados com os dados antigos ficam em `resultados/versao_anterior_pdi/`.
 
 ## Requisitos
 
